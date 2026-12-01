@@ -294,3 +294,9 @@ More free NSE public archive files in `data-pipeline/nse_extras.py` (same plain 
 - SMC zone (`smcZone` in `api/_lib/intraday.js`): demand = last down candle before a close at least 1 ATR above its high within three bars, valid until a close below its low; supply is the mirror; price inside or within 0.25 ATR = in the zone. The sheet does not publish its own SMC rule, so this is our stated definition.
 - `/api/intraday` now asks Yahoo for one month of 5-minute bars (indicators still use the last 5 sessions, the volume base the 10 before today). Full refresh of 259 stocks measured at ~6 s, payload ~160 KB.
 - Pipeline fix the same day: the NSE fill now also adds a session NSE has published when Yahoo is late for every stock (18-Nov 04:00 IST run had all 259 on 16-Nov).
+
+## 23. Pullback Telegram: whole list, new name only (1-Dec-2026)
+- The top-15 cap on Pullback is removed. Every stock that matches the Pullback screen is the list (about 200 is fine).
+- Telegram sends only a symbol that was not on the previous scan's list. The other names are not repeated.
+- The first scan after this change, and the first scan of each day, only saves the list. It does not message the stocks already on it.
+- Most Active, Volume Gainers and Most Active Futures stay top 15.

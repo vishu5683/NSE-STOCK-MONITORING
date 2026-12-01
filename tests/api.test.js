@@ -879,16 +879,17 @@ test('Pullback: first scan of a new day is the baseline, no burst of yesterday m
   assert.deepEqual(t.alerts[0].items.map((i) => i.s), ['B'], 'same day: new entry alerts');
 });
 
-test('Pullback top 15: ranked by value traded today, new entry alerts, held stock is not replaced', () => {
+test('Pullback: the whole match list is watched, only a stock that newly enters alerts', () => {
   const day = '2026-11-27';
-  const sc = { name: 'P', sector: '', top: 15, conditions: [{ field: 'ltp', op: '>', value: '0' }] };
-  const row = (n) => ({ s: `S${n}`, ltp: 100, dayValueCr: n });
-  const rows = Array.from({ length: 17 }, (_, i) => row(i + 1));
+  assert.equal(scanLib.PULLBACK_SCREEN.top, undefined);
+  const sc = { name: 'Pullback', sector: '', conditions: [{ field: 'ltp', op: '>', value: '0' }] };
+  const row = (n) => ({ s: `S${n}`, ltp: 100 });
+  const rows = Array.from({ length: 200 }, (_, i) => row(i + 1));
   const base = scanLib.diffScreens(rows, [sc], {}, day).nextLast;
-  assert.deepEqual(JSON.parse(base.P).syms.slice(0, 2), ['S17', 'S16']);
-  assert.equal(JSON.parse(base.P).syms.length, 15);
-  const jumped = [...rows.slice(1), row(30)];
-  const next = scanLib.diffScreens(jumped, [sc], base, day);
-  assert.deepEqual(next.alerts[0].items.map((i) => i.s), ['S30']);
-  assert.equal(scanLib.diffScreens(jumped, [sc], base, day, new Set(['S30'])).alerts.length, 0, 'held stock: nothing takes its place');
+  assert.equal(JSON.parse(base.Pullback).syms.length, 200);
+  assert.equal(scanLib.diffScreens(rows, [sc], base, day).alerts.length, 0, 'same 200: no alert');
+  const next = scanLib.diffScreens([...rows, row(201)], [sc], base, day);
+  assert.deepEqual(next.alerts[0].items.map((i) => i.s), ['S201']);
+  assert.equal(next.alerts[0].detail, 'New in the Pullback list');
+  assert.equal(scanLib.diffScreens([...rows, row(201)], [sc], base, day, new Set(['S201'])).alerts.length, 0, 'held stock is not sent');
 });

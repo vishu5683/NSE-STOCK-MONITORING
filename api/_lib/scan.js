@@ -44,11 +44,10 @@ export const screenKey = (sc) => `${sc.sector || ''}|${queryText(sc.conditions)}
 const PULLBACK_QUERY = queryText(PRESETS.find((p) => isPullbackScreen(p.name))?.conditions || []);
 
 // The Pullback alert runs from this fixed screen, not from the Lens watch list, so editing or
-// removing a watched screen in the browser cannot stop it.
+// removing a watched screen in the browser cannot stop it. The whole match list is watched.
+// A stock already on that list is not sent again; only a name that newly enters is.
 const PULLBACK_PRESET = PRESETS.find((p) => isPullbackScreen(p.name));
-// Only the PULLBACK_TOP matches with the highest value traded today are alerted.
-export const PULLBACK_TOP = 15;
-export const PULLBACK_SCREEN = { name: PULLBACK_PRESET.name, sector: '', top: PULLBACK_TOP, conditions: PULLBACK_PRESET.conditions.map((c) => ({ field: c.field, op: c.op, value: String(c.value) })) };
+export const PULLBACK_SCREEN = { name: PULLBACK_PRESET.name, sector: '', conditions: PULLBACK_PRESET.conditions.map((c) => ({ field: c.field, op: c.op, value: String(c.value) })) };
 
 // A watched screen counts as Pullback by its name, or by the preset's query under any name.
 export const telegramScreen = (sc) => isPullbackScreen(sc.name) || (PULLBACK_QUERY !== '' && queryText(sc.conditions) === PULLBACK_QUERY);
@@ -86,7 +85,7 @@ export function diffScreens(rows, screens, lastMap, day = istDay(), held = new S
     if (added.length) {
       alerts.push({
         screen: sc.name,
-        detail: sc.top ? `New in the top ${sc.top} Pullback stocks by value traded today` : `${sc.sector ? `${sc.sector}: ` : ''}${queryText(sc.conditions)}`,
+        detail: sc.top ? `New in the top ${sc.top} Pullback stocks by value traded today` : 'New in the Pullback list',
         items: added.map((s) => ({ s, k: 'new', p: bySym.get(s)?.ltp ?? null, c: bySym.get(s)?.chg ?? null })),
       });
     }
