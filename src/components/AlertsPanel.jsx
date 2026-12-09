@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Modal } from './ui.jsx';
 import { ALERT_PREFS, setPref, useAlertPref } from '../lib/alertPrefs.js';
-import { getWatch, unwatchScreen } from '../lib/alerts.js';
+import { getWatch, unwatchScreen, getTvAlerts } from '../lib/alerts.js';
 
 function Switch({ pref }) {
   const on = useAlertPref(pref.key);
@@ -23,6 +23,7 @@ const fmtTime = (iso) => new Date(iso).toLocaleTimeString('en-IN', { timeZone: '
 export default function AlertsPanel({ onGoLens }) {
   const [open, setOpen] = useState(false);
   const [watch, setWatch] = useState(null);
+  const [tv, setTv] = useState(null);
   const [busy, setBusy] = useState(false);
   const sheetOn = useAlertPref(ALERT_PREFS[0].key);
   const lensOn = useAlertPref(ALERT_PREFS[1].key);
@@ -31,6 +32,7 @@ export default function AlertsPanel({ onGoLens }) {
     if (!open) return undefined;
     let dead = false;
     getWatch().then((w) => !dead && setWatch(w));
+    getTvAlerts().then((t) => !dead && setTv(t));
     return () => {
       dead = true;
     };
@@ -61,6 +63,27 @@ export default function AlertsPanel({ onGoLens }) {
             {ALERT_PREFS.map((p) => (
               <Switch key={p.key} pref={p} />
             ))}
+
+            <h3>TradingView alerts</h3>
+            {tv === null && <p className="muted small">Loading…</p>}
+            {tv?.error && <p className="muted small">TradingView alerts are not reachable right now.</p>}
+            {tv && tv.configured === false && <p className="muted small">TradingView alerts are not set up on this site.</p>}
+            {tv?.configured && !tv.alerts.length && <p className="muted small">No TradingView alerts received yet.</p>}
+            {tv?.configured && tv.alerts.length > 0 && (
+              <ul className="alerts-watched">
+                {tv.alerts.slice(0, 15).map((a, i) => (
+                  <li key={`${a.at}-${i}`}>
+                    <span>
+                      <strong>{a.symbol}</strong>
+                      {a.price != null ? ` @ ${a.price}` : ''}
+                      {a.interval ? ` · ${a.interval}` : ''}
+                      {a.note ? ` · ${a.note}` : ''}
+                    </span>
+                    <span className="muted small">{fmtTime(a.at)}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
 
             <h3>Telegram (works with the browser closed)</h3>
             {watch === null && <p className="muted small">Loading…</p>}

@@ -39,6 +39,16 @@ export const getWatch = () => watchCall({ method: 'GET' });
 export const watchScreen = (sc) => watchCall({ method: 'POST', body: JSON.stringify({ action: 'add', ...sc }) });
 export const unwatchScreen = (name) => watchCall({ method: 'POST', body: JSON.stringify({ action: 'remove', name }) });
 
+export async function getTvAlerts() {
+  try {
+    const res = await fetch('./api/tv-alert', { headers: authHeader() });
+    const body = await res.json().catch(() => null);
+    return res.ok && body ? body : { error: body?.error || `HTTP ${res.status}` };
+  } catch {
+    return { error: 'UNREACHABLE' };
+  }
+}
+
 // items: [{ s, k, p?, text, tone }] -> the ones not yet sent today (also posted to Telegram)
 export function dispatchAlerts(screen, items, now = Date.now()) {
   const day = istDay(now);
