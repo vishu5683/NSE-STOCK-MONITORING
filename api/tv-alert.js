@@ -3,11 +3,13 @@ import { send, readJson } from './_lib/http.js';
 import { bearer, verifyToken, loginRequired } from './_lib/auth.js';
 import { originAllowed } from './_lib/origin.js';
 import { redis, pipeline, redisConfigured } from './_lib/redis.js';
+import { sendTelegram, mainChat, istTime } from './_lib/telegram.js';
 
 // TradingView webhook receiver (one function; Vercel Hobby allows 12).
 //   POST /api/tv-alert?key=<TV_ALERT_KEY>   called by a TradingView alert, JSON body:
 //        { symbol, price, time, interval, note }
 //   GET  /api/tv-alert                       signed-in browser, newest alerts first
+// Each stored alert is also sent to TELEGRAM_CHAT_ID, the same chat as the other alerts; without it no message is sent.
 // TradingView cannot send headers, so the shared key travels in the URL. It must stay out of the front end.
 const LIST_KEY = 'tv:alerts';
 const MAX_KEPT = 100;
@@ -38,6 +40,20 @@ export function parseTvAlert(body, now = Date.now()) {
   };
 }
 
+export const telegramText = (a, now = Date.now()) =>
+  [`📈 TradingView · ${a.symbol}${a.price != null ? ` @ ₹${a.price}` : ''}`, ...(a.note ? [a.note] : []), `🕒 ${istTime(now)} IST${a.interval ? ` · ${a.interval}m` : ''}`].join('\n');
+
+// TradingView gives up after 3 s, so a slow Telegram must not hold the reply.
+async function notifyTelegram(alert) {
+  const chat = mainChat();
+  if (!chat) return;
+  try {
+    await Promise.race([sendTelegram(telegramText(alert), chat), new Promise((r) => setTimeout(r, 2000))]);
+  } catch {
+    /* the alert is already stored; Telegram is best effort */
+  }
+}
+
 async function receive(req, res) {
   const key = new URL(req.url, 'http://x').searchParams.get('key');
   if (!keyOk(key)) return send(res, 401, { error: 'UNAUTHORIZED' });
@@ -55,6 +71,7 @@ async function receive(req, res) {
   } catch (err) {
     return send(res, 502, { error: 'STORE_FAILED', message: err.message });
   }
+  await notifyTelegram(parsed.alert);
   return send(res, 200, { ok: true });
 }
 

@@ -19,7 +19,7 @@ globalThis.fetch = async (url, init) => {
   return { ok: true, status: 200, json: async () => out };
 };
 
-const { default: handler, parseTvAlert } = await import('../api/tv-alert.js');
+const { default: handler, parseTvAlert, telegramText } = await import('../api/tv-alert.js');
 
 const call = async (method, url, body) => {
   const res = { headers: {}, setHeader(k, v) { this.headers[k] = v; }, end(b) { this.body = JSON.parse(b); } };
@@ -43,4 +43,11 @@ test('stores a valid alert and lists it', async () => {
 test('rejects an alert with no symbol and cleans text', async () => {
   assert.equal((await call('POST', '/api/tv-alert?key=test-key-0123456789abcdef', { price: 1 })).statusCode, 400);
   assert.equal(parseTvAlert({ symbol: 'A', note: '<b>x</b>' }).alert.note, 'b x /b');
+});
+
+test('telegram text is built from cleaned fields', () => {
+  const t = telegramText({ symbol: 'RELIANCE', price: 1309.1, interval: '15', note: 'ORB breakout' }, Date.UTC(2026, 11, 9, 7, 30));
+  assert.match(t, /RELIANCE @ ₹1309.1/);
+  assert.match(t, /ORB breakout/);
+  assert.match(t, /13:00 IST · 15m/);
 });
