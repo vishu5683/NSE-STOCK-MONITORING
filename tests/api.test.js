@@ -640,6 +640,7 @@ test('watch + scan: baseline, new match alert, no repeat, edited screen re-basel
   assert.equal(s1.status, 200);
   assert.equal(s1.json.alerts, 0, 'first scan only sets the baseline');
   assert.equal(s1.json.screens, 1, 'the scanner runs the fixed Pullback screen only');
+  assert.equal(s1.json.pullbackTelegram, 'off', 'Pullback Telegram is off unless PULLBACK_TELEGRAM=on');
   ltp = 100;
   const s2 = await scan();
   assert.equal(s2.json.sent, 0, 'watched screens from Lens no longer send alerts');

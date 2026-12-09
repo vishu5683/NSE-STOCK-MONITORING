@@ -277,7 +277,10 @@ export async function runScan(base, now = Date.now()) {
       }
       writes.push(['DEL', 'lens:last']);
       if (Object.keys(nextLast).length) writes.push(['HSET', 'lens:last', ...Object.entries(nextLast).flat()]);
-      alerts.push(...screenAlerts.filter((a) => toTelegram.has(a.screen)));
+      // Pullback posts to the client chat only when PULLBACK_TELEGRAM=on (off by default). Baselines above
+      // keep updating, so switching it on later alerts only stocks that enter the list after that.
+      if (process.env.PULLBACK_TELEGRAM === 'on') alerts.push(...screenAlerts.filter((a) => toTelegram.has(a.screen)));
+      else summary.pullbackTelegram = 'off';
     }
 
     await Promise.all([
