@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T13:50:53.482Z",
+ "generatedAt": "2026-12-10T03:39:20.589Z",
  "stocks": {
   "BDL": "NSE_EQ|INE171Z01026",
   "BEL": "NSE_EQ|INE263A01024",
@@ -353,29 +353,6 @@
    ],
    "lot": 6950
   },
-  "COFORGE": {
-   "underlying": "NSE_EQ|INE591G01025",
-   "futures": [
-    [
-     "2026-12-29",
-     "NSE_FO|58940"
-    ],
-    [
-     "2027-01-25",
-     "NSE_FO|54908"
-    ],
-    [
-     "2027-02-23",
-     "NSE_FO|67281"
-    ]
-   ],
-   "expiries": [
-    "2026-12-29",
-    "2027-01-25",
-    "2027-02-23"
-   ],
-   "lot": 475
-  },
   "BANK NIFTY": {
    "underlying": "NSE_INDEX|Nifty Bank",
    "futures": [
@@ -401,6 +378,29 @@
     "2027-09-28"
    ],
    "lot": 30
+  },
+  "COFORGE": {
+   "underlying": "NSE_EQ|INE591G01025",
+   "futures": [
+    [
+     "2026-12-29",
+     "NSE_FO|58940"
+    ],
+    [
+     "2027-01-25",
+     "NSE_FO|54908"
+    ],
+    [
+     "2027-02-23",
+     "NSE_FO|67281"
+    ]
+   ],
+   "expiries": [
+    "2026-12-29",
+    "2027-01-25",
+    "2027-02-23"
+   ],
+   "lot": 475
   },
   "ASHOKLEY": {
    "underlying": "NSE_EQ|INE208A01029",
