@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T13:50:25.403Z",
+ "generatedAt": "2026-12-11T03:38:53.423Z",
  "stocks": {
   "BDL": "NSE_EQ|INE171Z01026",
   "BEL": "NSE_EQ|INE263A01024",
@@ -3428,6 +3428,24 @@
    ],
    "lot": 25
   },
+  "GODFRYPHLP": {
+   "underlying": "NSE_EQ|INE260B01028",
+   "futures": [
+    [
+     "2026-12-29",
+     "NSE_FO|58970"
+    ],
+    [
+     "2027-01-25",
+     "NSE_FO|54944"
+    ]
+   ],
+   "expiries": [
+    "2026-12-29",
+    "2027-01-25"
+   ],
+   "lot": 275
+  },
   "COALINDIA": {
    "underlying": "NSE_EQ|INE522F01014",
    "futures": [
@@ -3519,24 +3537,6 @@
     "2027-02-23"
    ],
    "lot": 200
-  },
-  "GODFRYPHLP": {
-   "underlying": "NSE_EQ|INE260B01028",
-   "futures": [
-    [
-     "2026-12-29",
-     "NSE_FO|58970"
-    ],
-    [
-     "2027-01-25",
-     "NSE_FO|54944"
-    ]
-   ],
-   "expiries": [
-    "2026-12-29",
-    "2027-01-25"
-   ],
-   "lot": 275
   },
   "HAVELLS": {
    "underlying": "NSE_EQ|INE176B01034",
