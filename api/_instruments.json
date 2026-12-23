@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T20:31:12.193Z",
+ "generatedAt": "2026-12-23T03:39:25.716Z",
  "stocks": {
   "BDL": "NSE_EQ|INE171Z01026",
   "BEL": "NSE_EQ|INE263A01024",
@@ -13,7 +13,7 @@
   "NAM-INDIA": "NSE_EQ|INE298J01013",
   "APOLLOTYRE": "NSE_EQ|INE438A01022",
   "BALKRISIND": "NSE_EQ|INE787D01026",
-  "BOSCHLTD": "NSE_EQ|INE323A01026",
+  "BOSCHLTD": "NSE_EQ|INE323A01034",
   "EXIDEIND": "NSE_EQ|INE302A01020",
   "MOTHERSON": "NSE_EQ|INE775A01035",
   "MRF": "NSE_EQ|INE883A01011",
@@ -286,12 +286,12 @@
     ]
    ],
    "expiries": [
-    "2026-12-22",
     "2026-12-29",
     "2027-01-05",
     "2027-01-12",
     "2027-01-19",
     "2027-01-25",
+    "2027-02-02",
     "2027-02-23",
     "2027-03-30",
     "2027-06-29",
@@ -353,6 +353,29 @@
    ],
    "lot": 6950
   },
+  "COFORGE": {
+   "underlying": "NSE_EQ|INE591G01025",
+   "futures": [
+    [
+     "2026-12-29",
+     "NSE_FO|58940"
+    ],
+    [
+     "2027-01-25",
+     "NSE_FO|54908"
+    ],
+    [
+     "2027-02-23",
+     "NSE_FO|67281"
+    ]
+   ],
+   "expiries": [
+    "2026-12-29",
+    "2027-01-25",
+    "2027-02-23"
+   ],
+   "lot": 475
+  },
   "BANK NIFTY": {
    "underlying": "NSE_INDEX|Nifty Bank",
    "futures": [
@@ -378,29 +401,6 @@
     "2027-09-28"
    ],
    "lot": 30
-  },
-  "COFORGE": {
-   "underlying": "NSE_EQ|INE591G01025",
-   "futures": [
-    [
-     "2026-12-29",
-     "NSE_FO|58940"
-    ],
-    [
-     "2027-01-25",
-     "NSE_FO|54908"
-    ],
-    [
-     "2027-02-23",
-     "NSE_FO|67281"
-    ]
-   ],
-   "expiries": [
-    "2026-12-29",
-    "2027-01-25",
-    "2027-02-23"
-   ],
-   "lot": 475
   },
   "ASHOKLEY": {
    "underlying": "NSE_EQ|INE208A01029",
@@ -3405,6 +3405,29 @@
    ],
    "lot": 2925
   },
+  "AUROPHARMA": {
+   "underlying": "NSE_EQ|INE406A01037",
+   "futures": [
+    [
+     "2026-12-29",
+     "NSE_FO|58908"
+    ],
+    [
+     "2027-01-25",
+     "NSE_FO|54776"
+    ],
+    [
+     "2027-02-23",
+     "NSE_FO|67185"
+    ]
+   ],
+   "expiries": [
+    "2026-12-29",
+    "2027-01-25",
+    "2027-02-23"
+   ],
+   "lot": 550
+  },
   "FORCEMOT": {
    "underlying": "NSE_EQ|INE451A01017",
    "futures": [
@@ -4390,7 +4413,7 @@
    "lot": 3550
   },
   "BOSCHLTD": {
-   "underlying": "NSE_EQ|INE323A01026",
+   "underlying": "NSE_EQ|INE323A01034",
    "futures": [
     [
      "2026-12-29",
@@ -4410,7 +4433,7 @@
     "2027-01-25",
     "2027-02-23"
    ],
-   "lot": 25
+   "lot": 500
   },
   "DRREDDY": {
    "underlying": "NSE_EQ|INE089A01031",
@@ -4503,29 +4526,6 @@
     "2027-02-23"
    ],
    "lot": 600
-  },
-  "AUROPHARMA": {
-   "underlying": "NSE_EQ|INE406A01037",
-   "futures": [
-    [
-     "2026-12-29",
-     "NSE_FO|58908"
-    ],
-    [
-     "2027-01-25",
-     "NSE_FO|54776"
-    ],
-    [
-     "2027-02-23",
-     "NSE_FO|67185"
-    ]
-   ],
-   "expiries": [
-    "2026-12-29",
-    "2027-01-25",
-    "2027-02-23"
-   ],
-   "lot": 550
   },
   "INDIANB": {
    "underlying": "NSE_EQ|INE562A01011",
