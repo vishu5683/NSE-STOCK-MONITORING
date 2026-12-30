@@ -4,6 +4,7 @@ import test from 'node:test';
 process.env.SITE_PASSWORD = 'Vishu@4321';
 process.env.SESSION_SECRET = 'test-secret-test-secret-123456';
 process.env.UPSTOX_ANALYTICS_TOKEN = 'tok';
+process.env.TELEGRAM_ALERTS = 'on';
 
 const { default: login } = await import('../api/login.js');
 const { default: quotes } = await import('../api/quotes.js');

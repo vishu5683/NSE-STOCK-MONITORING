@@ -1,5 +1,6 @@
 // Telegram alerts. The bot token and chat ids are Vercel env vars only.
 //
+// TELEGRAM_ALERTS          every message to every chat is off unless this is 'on'
 // TELEGRAM_BOT_TOKEN       token from @BotFather
 // TELEGRAM_CHAT_ID         chat that gets alerts, morning check and day summary (client / group)
 // TELEGRAM_OWNER_CHAT_ID   optional: data-health and system warnings (defaults to TELEGRAM_CHAT_ID)
@@ -110,6 +111,7 @@ export function buildText(screen, items, detail = '', now = Date.now()) {
 }
 
 export async function sendTelegram(text, chatId = mainChat()) {
+  if (process.env.TELEGRAM_ALERTS !== 'on') return { ok: true, skipped: 'ALERTS_OFF' };
   if (!process.env.TELEGRAM_BOT_TOKEN || !chatId) return { ok: false, reason: 'NOT_CONFIGURED' };
   const res = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
     method: 'POST',
@@ -134,6 +136,7 @@ export async function deliver(screen, items, detail = '', allowed = false) {
     const part = fresh.slice(i, i + MAX_ITEMS);
     const r = await sendTelegram(buildText(screen, part, detail));
     if (!r.ok) return { ok: false, reason: r.reason, sent };
+    if (r.skipped) return { ok: true, sent, skipped: r.skipped };
     sent += part.length;
   }
   if (sent && redisConfigured()) {

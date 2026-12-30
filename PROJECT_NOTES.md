@@ -300,3 +300,7 @@ More free NSE public archive files in `data-pipeline/nse_extras.py` (same plain 
 - Telegram sends only a symbol that was not on the previous scan's list. The other names are not repeated.
 - The first scan after this change, and the first scan of each day, only saves the list. It does not message the stocks already on it.
 - Most Active, Volume Gainers and Most Active Futures stay top 15.
+
+## 24. All Telegram messages off (30-Dec-2026)
+- `sendTelegram` sends nothing to any chat (client, group or owner) unless the Vercel env var `TELEGRAM_ALERTS` is `on`. This covers Pullback, morning check, day summary, data health, system warnings and TradingView alerts.
+- In-app alerts, the scanner and the stored TradingView list keep working.
